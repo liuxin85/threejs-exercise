@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import gsap from "gsap";
 import { OrbitControls } from "three/examples/jsm/Addons.js";
-
+import "./style.css";
 
 /**
  * Cursor
@@ -31,11 +31,35 @@ scene.add(mesh);
 // const axesHelper = new THREE.AxesHelper();
 // scene.add(axesHelper);
 
-// sizes
+// Sizes
 const sizes = {
-  width: 800,
-  height: 600,
+  width: window.innerWidth,
+  height: window.innerHeight,
 };
+window.addEventListener("resize", () => {
+  // Update sizes
+  sizes.width = window.innerWidth;
+  sizes.height = window.innerHeight;
+
+  // Update cammea
+  camera.aspect = sizes.width / sizes.height;
+  camera.updateProjectionMatrix();
+
+  // Update renders
+  renderer.setSize(sizes.width, sizes.height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+});
+
+window.addEventListener("dblclick", () => {
+  console.log("db click");
+  if (!document.fullscreenElement) {
+    canvas.requestFullscreen();
+    console.log("go fullscreen");
+  } else {
+    document.exitFullscreen()
+    console.log("leave fullscreen");
+  }
+});
 
 // Camera
 const camera = new THREE.PerspectiveCamera(
@@ -60,11 +84,10 @@ camera.lookAt(mesh.position);
 scene.add(camera);
 
 // Controls
-const controls = new OrbitControls(camera, canvas)
+const controls = new OrbitControls(camera, canvas);
 // controls.target.y = 2
 // controls.update()
-controls.enableDamping = true
-
+controls.enableDamping = true;
 
 // Render
 const renderer = new THREE.WebGLRenderer({
@@ -94,7 +117,7 @@ const tick = () => {
   // camera.lookAt(mesh.position);
 
   // Update controls
-  controls.update()
+  controls.update();
 
   // Render
   renderer.render(scene, camera);
